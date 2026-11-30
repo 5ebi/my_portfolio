@@ -3,82 +3,54 @@
 import Image from 'next/image';
 import { useApp } from './ThemeProvider';
 import { t } from '../translations';
+import Arrow from './Arrow';
 
 export default function Hero() {
   const { lang } = useApp();
 
   return (
-    <section className="hero">
-      <div className="container">
-        <div className="heroInner">
-          <div className="heroContent">
-            <div className="heroStatus">
-              <span className="heroStatusDot" />
-              {t.hero.status[lang]}
-            </div>
-
-            <div className="heroNameRow">
-              <div>
-                <h1 className="heroName">Sebastian</h1>
-                <h1 className="heroName">Speiser</h1>
-              </div>
-              <Image
-                src="/images/profile.webp"
-                alt="Sebastian Speiser"
-                width={120}
-                height={120}
-                className="heroAvatar"
-                priority
-              />
-            </div>
-            <p className="heroRole">Frontend Developer</p>
-            <p className="heroDesc">{t.hero.subtitle[lang]}</p>
-
-            <div className="heroCtas">
-              <a href="#contact" className="btnPrimary">
-                {t.hero.cta[lang]}
-                <span>&rarr;</span>
-              </a>
-              <a href="#projects" className="btnSecondary">
-                {t.hero.work[lang]}
-              </a>
-            </div>
-          </div>
+    <section className="hero" id="top">
+      <div className="container heroGrid">
+        <div className="heroText">
+          <p className="eyebrow">{t.hero.eyebrow[lang]}</p>
+          <h1 className="heroName">
+            Sebastian <span className="heroNameLast">Speiser</span>
+          </h1>
         </div>
 
-        {/* Code snippet */}
-        <div className="heroCode">
-          <div className="codeHeader">
-            <span className="codeDot codeDotRed" />
-            <span className="codeDot codeDotYellow" />
-            <span className="codeDot codeDotGreen" />
-            <span className="codeFilename">developer.ts</span>
+        <figure className="heroPortrait">
+          <div className="heroPortraitFrame">
+            <div className="heroPortraitInner">
+              <Image
+                src="/images/profile.webp"
+                alt="Portrait of Sebastian Speiser"
+                fill
+                priority
+                sizes="(min-width: 1024px) 34vw, (min-width: 768px) 42vw, 100vw"
+                className="heroPortraitImg"
+              />
+            </div>
           </div>
-          <div className="codeBody">
-            <div className="codeLine">
-              <span className="codeLineNum">1</span>
-              <span><span className="codeKeyword">const</span> <span className="codeFunction">developer</span> <span className="codePunctuation">=</span> <span className="codePunctuation">{'{'}</span></span>
-            </div>
-            <div className="codeLine">
-              <span className="codeLineNum">2</span>
-              <span>  <span className="codeProperty">name</span><span className="codePunctuation">:</span> <span className="codeString">&quot;Sebastian Speiser&quot;</span><span className="codePunctuation">,</span></span>
-            </div>
-            <div className="codeLine">
-              <span className="codeLineNum">3</span>
-              <span>  <span className="codeProperty">focus</span><span className="codePunctuation">:</span> <span className="codeString">&quot;interfaces that feel right&quot;</span><span className="codePunctuation">,</span></span>
-            </div>
-            <div className="codeLine">
-              <span className="codeLineNum">4</span>
-              <span>  <span className="codeProperty">stack</span><span className="codePunctuation">:</span> <span className="codePunctuation">[</span><span className="codeString">&quot;React&quot;</span><span className="codePunctuation">,</span> <span className="codeString">&quot;Next.js&quot;</span><span className="codePunctuation">,</span> <span className="codeString">&quot;TypeScript&quot;</span><span className="codePunctuation">,</span> <span className="codeString">&quot;Expo&quot;</span><span className="codePunctuation">]</span><span className="codePunctuation">,</span></span>
-            </div>
-            <div className="codeLine">
-              <span className="codeLineNum">5</span>
-              <span>  <span className="codeProperty">available</span><span className="codePunctuation">:</span> <span className="codeNumber">true</span><span className="codePunctuation">,</span></span>
-            </div>
-            <div className="codeLine">
-              <span className="codeLineNum">6</span>
-              <span><span className="codePunctuation">{'}'}</span><span className="codePunctuation">;</span><span className="codeCursor" /></span>
-            </div>
+          <figcaption className="heroCaption">
+            <span>{t.hero.caption[lang]}</span>
+            <span className="status">
+              <span className="statusDot" aria-hidden="true" />
+              {t.hero.status[lang]}
+            </span>
+          </figcaption>
+        </figure>
+
+        <div className="heroIntro">
+          <p className="heroDesc">{t.hero.subtitle[lang]}</p>
+          <div className="heroCtas">
+            <a href="#contact" className="btn btnPrimary">
+              {t.hero.cta[lang]}
+              <Arrow />
+            </a>
+            <a href="#projects" className="btn btnSecondary">
+              {t.hero.work[lang]}
+              <Arrow />
+            </a>
           </div>
         </div>
       </div>
