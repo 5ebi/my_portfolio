@@ -3,41 +3,56 @@ export type Lang = 'en' | 'de';
 export const t = {
   nav: {
     projects: { en: 'Work', de: 'Projekte' },
-    stack: { en: 'Stack', de: 'Stack' },
+    stack: { en: 'Capabilities', de: 'Können' },
     contact: { en: 'Contact', de: 'Kontakt' },
+    themeDark: { en: 'Switch to dark theme', de: 'Zum dunklen Design wechseln' },
+    themeLight: { en: 'Switch to light theme', de: 'Zum hellen Design wechseln' },
+    lang: { en: 'Deutsch', de: 'English' },
   },
   hero: {
-    status: { en: 'Open for projects', de: 'Offen für Projekte' },
+    eyebrow: { en: 'Frontend Developer — Vienna', de: 'Frontend Developer — Wien' },
     subtitle: {
-      en: 'Based in Vienna. I design and build digital products that feel right. Clean interfaces, sharp code, no fluff. From concept to deploy — I craft experiences that work as good as they look.',
-      de: 'Aus Wien. Ich designe und baue digitale Produkte, die sich richtig anfühlen. Klare Interfaces, sauberer Code, kein Überfluss. Vom Konzept bis zum Deploy — ich schaffe Erlebnisse, die so gut funktionieren wie sie aussehen.',
+      en: 'I design and build digital products that feel right. Clean interfaces, sharp code, no fluff. From concept to deploy — experiences that work as good as they look.',
+      de: 'Ich designe und baue digitale Produkte, die sich richtig anfühlen. Klare Interfaces, sauberer Code, kein Überfluss. Vom Konzept bis zum Deploy — Erlebnisse, die so gut funktionieren, wie sie aussehen.',
     },
     cta: { en: 'Start a project', de: 'Projekt starten' },
     work: { en: 'See the work', de: 'Arbeiten ansehen' },
+    caption: { en: 'Sebastian Speiser, Vienna', de: 'Sebastian Speiser, Wien' },
+    status: { en: 'Open for projects', de: 'Offen für Projekte' },
   },
   projects: {
-    label: { en: 'Selected Work', de: 'Ausgewählte Arbeiten' },
-    viewLive: { en: 'Visit', de: 'Ansehen' },
-    source: { en: 'Source', de: 'Quellcode' },
-    comingSoon: { en: 'Coming soon', de: 'Demnächst' },
+    index: '01',
+    label: { en: 'Selected work', de: 'Ausgewählte Arbeiten' },
+    heading: {
+      en: 'Products built to be used, not just looked at.',
+      de: 'Produkte, die man benutzt — nicht nur ansieht.',
+    },
+    viewLive: { en: 'Visit site', de: 'Website ansehen' },
+    source: { en: 'View source', de: 'Quellcode ansehen' },
   },
   stack: {
-    label: { en: 'Tools & Technologies', de: 'Tools & Technologien' },
+    index: '02',
+    label: { en: 'Capabilities', de: 'Können' },
+    heading: {
+      en: 'A focused toolkit, used every day.',
+      de: 'Ein fokussiertes Werkzeug, jeden Tag im Einsatz.',
+    },
   },
   contact: {
-    label: { en: "What's next?", de: 'Was kommt als Nächstes?' },
+    index: '03',
+    label: { en: "What's next", de: 'Was kommt als Nächstes' },
     heading: {
       en: "Got an idea? Let's make it real.",
       de: 'Eine Idee? Lass sie uns umsetzen.',
     },
     subtitle: {
-      en: "I'm always interested in new projects, collaborations, and ambitious ideas. Let's talk.",
-      de: 'Ich bin immer offen für neue Projekte, Kollaborationen und ambitionierte Ideen. Lass uns reden.',
+      en: "I'm always interested in new projects, collaborations and ambitious ideas.",
+      de: 'Ich bin immer offen für neue Projekte, Kollaborationen und ambitionierte Ideen.',
     },
     btn: { en: 'Say hello', de: 'Sag hallo' },
   },
   footer: {
-    copy: { en: 'Built with precision', de: 'Gebaut mit Präzision' },
+    copy: { en: 'Designed and built in Vienna', de: 'Gestaltet und gebaut in Wien' },
   },
   projectData: [
     {
@@ -78,12 +93,22 @@ export const t = {
       status: { en: 'Live', de: 'Live' },
     },
   ],
-  skills: [
-    { name: 'React / Next.js', level: 90 },
-    { name: 'TypeScript', level: 88 },
-    { name: 'HTML / CSS', level: 92 },
-    { name: 'React Native / Expo', level: 80 },
-    { name: 'Node.js', level: 75 },
-    { name: 'PostgreSQL', level: 70 },
+  capabilities: [
+    {
+      area: { en: 'Frontend', de: 'Frontend' },
+      items: ['React', 'Next.js', 'TypeScript', 'HTML & CSS'],
+    },
+    {
+      area: { en: 'Mobile', de: 'Mobile' },
+      items: ['React Native', 'Expo'],
+    },
+    {
+      area: { en: 'Backend & data', de: 'Backend & Daten' },
+      items: ['Node.js', 'PostgreSQL'],
+    },
+    {
+      area: { en: 'Craft', de: 'Handwerk' },
+      items: ['Responsive UI', 'Accessibility', 'Technical SEO', 'Performance'],
+    },
   ],
 } as const;

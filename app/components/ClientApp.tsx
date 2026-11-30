@@ -7,18 +7,25 @@ import ProjectCard from './ProjectCard';
 import TechStack from './TechStack';
 import Footer from './Footer';
 import ScrollReveal from './ScrollReveal';
+import SectionHead from './SectionHead';
 import { t } from '../translations';
 
 function Projects() {
   const { lang } = useApp();
 
   return (
-    <section id="projects" className="projects">
+    <section id="projects" className="section">
       <div className="container">
-        <div className="sectionLabel">{t.projects.label[lang]}</div>
-        <div className="projectsGrid">
-          {t.projectData.map((project) => (
-            <ProjectCard key={project.id} project={project} lang={lang} />
+        <SectionHead
+          index={t.projects.index}
+          label={t.projects.label[lang]}
+          heading={t.projects.heading[lang]}
+        />
+        <div className="projectList">
+          {t.projectData.map((project, i) => (
+            <ScrollReveal key={project.id}>
+              <ProjectCard project={project} lang={lang} index={i} />
+            </ScrollReveal>
           ))}
         </div>
       </div>
@@ -32,15 +39,11 @@ function Main() {
       <Navigation />
       <main>
         <Hero />
-        <ScrollReveal>
-          <Projects />
-        </ScrollReveal>
+        <Projects />
         <ScrollReveal>
           <TechStack />
         </ScrollReveal>
-        <ScrollReveal>
-          <Footer />
-        </ScrollReveal>
+        <Footer />
       </main>
     </>
   );
